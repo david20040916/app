@@ -29,14 +29,11 @@ class ContactFormPage extends StatefulWidget {
 }
 
 class _ContactFormPageState extends State<ContactFormPage> {
-  // 建立文字輸入控制器
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
-  
-  // 儲存選擇的日期
+
   String _selectedDate = '';
 
-  // 儲存興趣的 Checkbox 狀態
   final Map<String, bool> _interests = {
     '球類運動': false,
     '游泳': false,
@@ -46,10 +43,8 @@ class _ContactFormPageState extends State<ContactFormPage> {
     '電腦遊戲': false,
   };
 
-  // 儲存最後要顯示的結果文字
   String _resultText = '';
 
-  // 呼叫 flutter_picker_plus 顯示日期選擇器
   void _showDatePicker() {
     Picker(
       adapter: DateTimePickerAdapter(
@@ -63,7 +58,6 @@ class _ContactFormPageState extends State<ContactFormPage> {
       confirmText: 'Confirm',
       onConfirm: (Picker picker, List value) {
         setState(() {
-          // 將選擇的日期轉為 YYYY-MM-DD 格式
           DateTime dt = (picker.adapter as DateTimePickerAdapter).value!;
           _selectedDate = "${dt.year}-${dt.month.toString().padLeft(2, '0')}-${dt.day.toString().padLeft(2, '0')}";
         });
@@ -71,9 +65,7 @@ class _ContactFormPageState extends State<ContactFormPage> {
     ).showModal(context);
   }
 
-  // 按下確定按鈕後的處理邏輯
   void _submitForm() {
-    // 收集所有打勾的興趣
     List<String> selectedInterests = [];
     _interests.forEach((key, value) {
       if (value) {
@@ -81,7 +73,6 @@ class _ContactFormPageState extends State<ContactFormPage> {
       }
     });
 
-    // 更新下方顯示的結果
     setState(() {
       _resultText = '''
 姓名: ${_nameController.text}
@@ -104,7 +95,7 @@ class _ContactFormPageState extends State<ContactFormPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('我的通訊錄'),
-        backgroundColor: Colors.grey[300], // 模擬作業圖片上的灰色標題列
+        backgroundColor: Colors.grey[300],
         foregroundColor: Colors.black,
       ),
       body: SingleChildScrollView(
@@ -112,7 +103,6 @@ class _ContactFormPageState extends State<ContactFormPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // 1. 好友姓名 (TextField)
             TextField(
               controller: _nameController,
               decoration: const InputDecoration(
@@ -123,7 +113,6 @@ class _ContactFormPageState extends State<ContactFormPage> {
             ),
             const SizedBox(height: 16),
 
-            // 2. 電話號碼 (TextField)
             TextField(
               controller: _phoneController,
               keyboardType: TextInputType.phone,
@@ -135,7 +124,6 @@ class _ContactFormPageState extends State<ContactFormPage> {
             ),
             const SizedBox(height: 16),
 
-            // 3. 好友生日 (使用 InkWell 觸發 flutter_picker_plus)
             InkWell(
               onTap: _showDatePicker,
               child: InputDecorator(
@@ -155,7 +143,6 @@ class _ContactFormPageState extends State<ContactFormPage> {
             ),
             const SizedBox(height: 24),
 
-            // 4. 好友興趣 (Checkbox 群組)
             const Text(
               '好友興趣',
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
@@ -177,19 +164,17 @@ class _ContactFormPageState extends State<ContactFormPage> {
             }),
             const SizedBox(height: 24),
 
-            // 5. 確定按鈕
             Center(
               child: ElevatedButton(
                 onPressed: _submitForm,
                 style: ElevatedButton.styleFrom(
-                  minimumSize: const Size(double.infinity, 48), // 讓按鈕寬一點
+                  minimumSize: const Size(double.infinity, 48),
                 ),
                 child: const Text('確定'),
               ),
             ),
             const SizedBox(height: 32),
 
-            // 6. 顯示結果資料
             if (_resultText.isNotEmpty)
               Container(
                 width: double.infinity,
